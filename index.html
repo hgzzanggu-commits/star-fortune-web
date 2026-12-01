@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090d27" />
+  <meta name="description" content="별빛 관상 연구소에서 얼굴 랜드마크를 확인하고 오늘의 랜덤 운세를 재미로 체험해 보세요." />
+  <title>STAR FORTUNE — 별빛 관상 연구소</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="background-effects" aria-hidden="true">
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+    <div class="star-field">✦　·　✧　　·　✦　　　✧　·　✦　　·　✧</div>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="STAR FORTUNE 홈">
+        <span class="brand-mark">✦</span>
+        <span class="brand-copy"><strong>STAR FORTUNE</strong><small>별빛 관상 연구소</small></span>
+      </a>
+      <div class="topbar-right">
+        <span class="online-pill"><i></i> ORACLE ONLINE</span>
+        <button class="sound-button" id="soundToggle" type="button" aria-pressed="true" title="효과음 켜기/끄기">♫ <span>효과음 ON</span></button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero-section">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-spark">✧</span> YOUR DAILY DESTINY QUEST <span class="eyebrow-spark">✧</span></div>
+          <h1>오늘의 운세를<br /><span>탐험해 볼까요?</span></h1>
+          <p class="hero-description">별빛 스캐너가 얼굴 랜드마크를 찾아요.<br class="desktop-break" /> 준비가 끝나면 오늘의 행운 카드가 열립니다!</p>
+          <div class="hero-tags">
+            <span>✦ 5가지 운세</span>
+            <span>✦ 랜덤 행운 카드</span>
+            <span>✦ 무료 체험</span>
+          </div>
+        </div>
+        <div class="hero-orb" aria-hidden="true">
+          <div class="orb-ring ring-a"></div><div class="orb-ring ring-b"></div>
+          <div class="orb-core"><span>✧</span></div>
+          <div class="orb-star star-a">✦</div><div class="orb-star star-b">✧</div><div class="orb-star star-c">✦</div>
+          <div class="orb-label">LUCK<br />IS LOADING</div>
+        </div>
+      </section>
+
+      <section class="quest-bar" aria-label="체험 안내">
+        <div class="quest-step active"><span>01</span><div><b>SCAN</b><small>얼굴 찾기</small></div></div>
+        <div class="quest-line"></div>
+        <div class="quest-step"><span>02</span><div><b>ANALYZE</b><small>운세 생성</small></div></div>
+        <div class="quest-line"></div>
+        <div class="quest-step"><span>03</span><div><b>REWARD</b><small>행운 카드</small></div></div>
+      </section>
+
+      <section class="main-grid" aria-label="운세 체험">
+        <article class="panel scanner-panel">
+          <div class="panel-heading">
+            <div><div class="panel-kicker">FACE SCANNER <span class="tiny-dot"></span></div><h2>별빛 스캐너</h2></div>
+            <span class="panel-number">MODULE 01</span>
+          </div>
+
+          <div class="video-frame" id="videoFrame">
+            <video id="webcam" autoplay muted playsinline aria-label="얼굴 랜드마크 확인용 카메라 화면"></video>
+            <canvas id="landmarkCanvas" aria-hidden="true"></canvas>
+            <div class="scan-lines" aria-hidden="true"></div>
+            <div class="corner corner-tl"></div><div class="corner corner-tr"></div><div class="corner corner-bl"></div><div class="corner corner-br"></div>
+            <div class="scanner-placeholder" id="scannerPlaceholder">
+              <div class="face-icon-wrap"><span class="face-icon">◉</span><span class="face-icon-spark">✦</span></div>
+              <strong>스캐너 대기 중</strong>
+              <span>카메라를 시작하거나<br />카메라 없이 체험할 수 있어요.</span>
+            </div>
+            <div class="camera-top-label"><span class="rec-dot"></span> LIVE SCAN <span id="cameraModeLabel">STANDBY</span></div>
+            <div class="camera-bottom-label"><span id="landmarkCount">0</span> LANDMARKS DETECTED</div>
+            <div class="analysis-overlay" id="analysisOverlay" hidden>
+              <div class="analysis-rune">✧</div>
+              <strong id="analysisTitle">별빛 데이터 분석 중...</strong>
+              <span id="analysisSubTitle">행운의 조각을 모으고 있어요</span>
+              <div class="analysis-track"><i id="analysisProgress"></i></div>
+              <small id="analysisPercent">0%</small>
+            </div>
+          </div>
+
+          <div class="scanner-status" id="scannerStatus" role="status" aria-live="polite">
+            <span class="status-indicator" id="statusIndicator"></span>
+            <span id="statusText">카메라를 시작하면 얼굴 특징점을 찾아요.</span>
+          </div>
+          <div class="scanner-actions">
+            <button class="button button-primary" id="startCameraButton" type="button"><span>◎</span> 카메라 시작</button>
+            <button class="button button-secondary" id="fortuneButton" type="button" disabled><span>✦</span> 운세 뽑기</button>
+          </div>
+          <p class="camera-note">※ 카메라는 얼굴 랜드마크 표시용이에요. 얼굴 특징은 운세 점수에 사용되지 않습니다.</p>
+        </article>
+
+        <aside class="panel guide-panel">
+          <div class="panel-heading">
+            <div><div class="panel-kicker">HOW TO PLAY</div><h2>퀘스트 가이드</h2></div>
+            <span class="guide-badge">EASY MODE</span>
+          </div>
+          <div class="guide-list">
+            <div class="guide-item"><div class="guide-icon purple">01</div><div><b>카메라를 켜 주세요</b><p>화면 중앙에 얼굴이 오도록 맞춰 주세요.</p></div></div>
+            <div class="guide-item"><div class="guide-icon blue">02</div><div><b>랜드마크를 확인해요</b><p>반짝이는 점들이 얼굴 위치를 표시해요.</p></div></div>
+            <div class="guide-item"><div class="guide-icon pink">03</div><div><b>운세 뽑기 버튼 클릭!</b><p>잠시 기다리면 랜덤 운세가 공개돼요.</p></div></div>
+          </div>
+          <div class="guide-divider"></div>
+          <div class="no-camera-box">
+            <div class="no-camera-icon">🎮</div>
+            <div class="no-camera-copy"><b>카메라 없이도 OK!</b><p>카메라를 사용하지 않고 랜덤 운세만 체험할 수 있어요.</p></div>
+          </div>
+          <button class="button button-ghost" id="demoButton" type="button">✦ 바로 랜덤 운세 체험하기</button>
+          <div class="privacy-mini"><span>⌑</span> 사진 저장 없음 · 외부 업로드 없음</div>
+        </aside>
+      </section>
+
+      <section class="results-section" id="resultsSection" hidden aria-live="polite">
+        <div class="results-heading">
+          <div><div class="panel-kicker">YOUR DAILY DESTINY <span class="tiny-dot"></span></div><h2>오늘의 행운 리포트</h2><p>별빛이 전하는 오늘의 랜덤 운세예요!</p></div>
+          <div class="total-score"><small>LUCK POWER</small><strong id="totalScore">--<em> / 100</em></strong><span>오늘의 종합 행운력</span></div>
+        </div>
+        <div class="fortune-grid" id="fortuneGrid"></div>
+        <div class="lucky-heading"><span>✧</span> 오늘의 행운 아이템 <span>✧</span></div>
+        <div class="lucky-grid" id="luckyGrid"></div>
+        <div class="result-notice" id="resultNotice"></div>
+        <div class="result-actions">
+          <button class="button button-primary" id="downloadButton" type="button">⇩ 결과 카드 저장</button>
+          <button class="button button-secondary" id="copyButton" type="button">▣ 결과 복사</button>
+          <button class="button button-ghost" id="retryButton" type="button">↻ 다시 체험하기</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand">✦ STAR FORTUNE</div>
+      <p>본 서비스는 교육·체험용 랜덤 콘텐츠입니다. 실제 관상학이나 과학적 예측이 아니며, 얼굴 특징과 운세 결과는 무관합니다.</p>
+      <span>MADE FOR FUN · NO LOGIN · NO PAID API</span>
+    </footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
